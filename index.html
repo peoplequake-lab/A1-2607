@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23070C16%22%2F%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2229%22%20height%3D%2229%22%20rx%3D%225%22%20fill%3D%22none%22%20stroke%3D%22%23D4AC55%22%20stroke-width%3D%221.5%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222.5%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%20fill%3D%22%23D4AC55%22%20text-anchor%3D%22middle%22%3EPQ%3C%2Ftext%3E%3C%2Fsvg%3E">
 <title>Peoplequake Lab · Build Record</title>
-<meta name="description" content="직접 설계하고 직접 만든 웹 앱 기록">
+<meta name="description" content="직접 설계하고 직접 만든 웹 앱과 AI 도구 기록">
 <meta property="og:title" content="Peoplequake Lab · Build Record">
-<meta property="og:description" content="기획부터 코드, 배포, 보안 판단까지 직접 처리한 웹 앱 기록">
+<meta property="og:description" content="기획부터 코드, 배포, 보안 판단까지 직접 처리한 웹 앱과 AI 도구 기록">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
@@ -25,6 +25,9 @@
   --brass:#D4AC55;
   --sage:#7FB39C;
   --slate:#8FA6C4;
+  --iris:#A99BD9;
+  --clay:#CF9578;
+  --aqua:#74B9CC;
   --sans:'IBM Plex Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
   --mono:'IBM Plex Mono','IBM Plex Sans KR',ui-monospace,monospace;
 }
@@ -123,6 +126,8 @@ body.ready .card{opacity:1;transform:none;transition:border-color .25s,transform
 .c-state{font-family:var(--mono);font-size:9.5px;color:var(--dim);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .c-state i{width:6px;height:6px;border-radius:50%;background:var(--dim);flex:none}
 .c-state.live i{background:var(--sage);box-shadow:0 0 0 3px rgba(127,179,156,.18)}
+.c-state.private i{background:var(--slate);box-shadow:0 0 0 3px rgba(143,166,196,.16)}
+.c-state.open i{background:none;border:1px solid var(--text-2)}
 
 .c-art{flex:1;display:grid;place-items:center;padding:14px 0 8px;min-height:0}
 .c-art svg{width:100%;max-width:132px;height:auto;overflow:visible}
@@ -188,18 +193,21 @@ section{margin-top:78px}
 .sec-head span{font-family:var(--mono);font-size:10px;letter-spacing:.17em;color:var(--dim)}
 .sec-note{color:var(--dim);font-size:13px;margin-bottom:22px;max-width:62ch}
 
-.matrix{border:1px solid var(--line);background:var(--surface)}
-.mx-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--cols),58px) 54px;border-bottom:1px solid var(--line-soft)}
+.matrix{border:1px solid var(--line);background:var(--surface);overflow-x:auto}
+.mx-row{display:grid;grid-template-columns:minmax(210px,1fr) repeat(var(--cols),46px) 50px;min-width:calc(210px + var(--cols)*46px + 50px);border-bottom:1px solid var(--line-soft)}
 .mx-row:last-child{border-bottom:0}
 .mx-row.head{border-bottom:1px solid var(--line);background:var(--surface-2)}
 .mx-row.band{background:rgba(34,52,79,.3)}
 .mx-row.band .mx-lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.17em;color:var(--brass);padding:11px 18px}
-.mx-lab{padding:11px 18px;font-size:14px;color:var(--text-2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mx-lab{padding:11px 18px;font-size:14px;color:var(--text-2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:sticky;left:0;z-index:1;background:var(--surface)}
+.mx-row.head .mx-lab{background:var(--surface-2)}
+.mx-row.band .mx-lab{background:#111C2F}
 .mx-row.head .mx-lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.17em;color:var(--dim);padding:13px 18px}
 .mx-cell{border-left:1px solid var(--line-soft);display:grid;place-items:center}
 .mx-row.head .mx-cell{
   border-left-color:var(--line);font-family:var(--mono);font-size:10px;color:var(--text-2);
-  padding:11px 4px;text-align:center;line-height:1.3;word-break:keep-all;cursor:pointer;transition:color .2s;
+  padding:14px 0;line-height:1.2;white-space:nowrap;cursor:pointer;transition:color .2s;
+  writing-mode:vertical-rl;place-items:center start;min-height:150px;
 }
 .mx-row.head .mx-cell:hover{color:var(--brass)}
 .dot{width:10px;height:10px;background:transparent;border:1px solid #263752;transform:scale(.35);opacity:0;
@@ -228,9 +236,9 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.9
   .hero{padding:38px 0 24px}
   .grid{grid-template-columns:1fr;gap:14px}
   .card{aspect-ratio:auto;min-height:270px}
-  .mx-row{grid-template-columns:minmax(0,1fr) repeat(var(--cols),42px) 38px}
+  .mx-row{grid-template-columns:minmax(138px,1fr) repeat(var(--cols),34px) 36px;min-width:calc(138px + var(--cols)*34px + 36px)}
   .mx-lab{padding:10px 12px;font-size:12.5px}
-  .mx-row.head .mx-cell{font-size:9px;padding:10px 2px}
+  .mx-row.head .mx-cell{font-size:9.5px;padding:12px 0}
   .d-head,.d-body{padding-left:18px;padding-right:18px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -245,7 +253,7 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.9
 <div class="wrap">
   <header class="hero">
     <p class="eyebrow">PEOPLEQUAKE LAB ／ BUILD RECORD Hub</p>
-    <h1>기획부터 배포까지<br><span>직접 만든</span> 웹 앱</h1>
+    <h1>기획부터 배포까지<br><span>직접 만든</span> 웹 앱 · AI 도구</h1>
     <p class="lede">반갑습니다. 기획부터 배포까지, Peoplequake Lab의 개발 허브입니다</p>
     <a class="site-link" href="https://peoplequake.co.kr" target="_blank" rel="noopener">Peoplequake Lab 홈페이지 ↗</a>    
     <p class="hero-meta" id="heroMeta"></p>
@@ -257,7 +265,7 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.9
 
   <section id="matrix">
     <div class="sec-head"><h2>기술 매트릭스</h2><span>CAPABILITY MATRIX</span></div>
-    <p class="sec-note">HTML·CSS처럼 기본에 해당하는 항목은 포함되지 않습니다<br>앱 이름에 커서를 올리면 그 앱의 사용 범위만 표시됩니다</p>
+    <p class="sec-note">HTML·CSS처럼 기본에 해당하는 항목은 포함되지 않습니다<br>앱 이름에 커서를 올리면 그 앱의 사용 범위만 표시됩니다 · 화면이 좁으면 표를 옆으로 밀어서 볼 수 있습니다</p>
     <div class="matrix" id="mx"></div>
   </section>
 
@@ -266,27 +274,100 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.9
 
 <script>
 /* ══════════════════════════════════════════════════════════════
-   새 앱 추가 → APPS 배열 맨 앞에 항목 하나 추가.
+   새 앱 추가 → APPS 배열에 항목 하나 추가 (배열 순서 = 카드 순서).
    새 기술 추가 → GROUPS 에 같은 이름 추가.
+   status 값 → live(운영 중) / private(비공개 운영) / open(공개·비운영) / hold(배포 보류)
+   url 을 비워 두면 「앱 열기」 버튼 대신 상태 안내가 표시됩니다.
    그 외 코드는 손댈 필요 없습니다.
    ══════════════════════════════════════════════════════════════ */
 
 const FIRST_BUILD = '2026-08-01';
 
 const CATS = {
+  ai:      { label:'AI 시스템', en:'AI SYSTEM', color:'var(--iris)' },
+  work:    { label:'업무 설계', en:'WORK', color:'var(--clay)' },
+  balance: { label:'균형 · 자기조절', en:'BALANCE', color:'var(--aqua)' },
   business:{ label:'사업 자산', en:'BUSINESS', color:'var(--brass)' },
   daily:{ label:'일상', en:'DAILY', color:'var(--slate)' },
   care:    { label:'돌봄', en:'CARE',   color:'var(--sage)'  }
 };
 
+const STATES = {
+  live:   { short:'운영 중',      link:'' },
+  private:{ short:'비공개 운영',  link:'비공개 운영 · 링크 없음' },
+  open:   { short:'공개 · 비운영', link:'링크 미게시' },
+  hold:   { short:'배포 보류',    link:'미배포' }
+};
+
 const GROUPS = [
   { band:'배포 · 구조', items:['GitHub Pages 배포','React (CDN 트랜스파일)','PWA · Service Worker'] },
-  { band:'데이터 설계', items:['Firebase Realtime Database','localStorage 스키마','Web Share API 백업'] },
+  { band:'데이터 설계', items:['Firebase Realtime Database','localStorage 스키마','JSON 백업 · 복원','Web Share API 백업','버전 간 데이터 이관'] },
   { band:'인증 · 보안', items:['Firebase Google 인증','보안 규칙 (auth.uid 대조)','CSP 강화 (default-src none)'] },
-  { band:'측정 로직',   items:['2축 문항 채점 알고리즘'] }
+  { band:'AI 시스템',   items:['LLM API 연동','RAG · 문서 임베딩','Agent 도구 호출','Human-in-the-loop 승인 게이트','규칙 기반 대화 엔진'] },
+  { band:'로직 · 인터랙션', items:['2축 문항 채점 알고리즘','근무일 · 공휴일 계산 로직','시간 기반 상태 전환','물리 기반 모션','Canvas 2D 렌더링'] }
 ];
 
 const APPS = [
+  {
+    id:'researcher', name:'Paper Researcher', sub:'보유 논문만을 근거로 답하는 연구 지원 AI 시스템',
+    cat:'ai', art:'graph', cap:'논문 지식베이스 · 근거 기반 응답',
+    date:'2026-10-19', dateEst:false, dateLabel:'구축',
+    status:'private', statusLabel:'운영 중 · 개인 연구 환경에서 사용 (비공개)',
+    url:'', repo:'',
+    why:'연구와 칼럼 작업에서 시간이 가장 많이 드는 구간은 글을 쓰는 단계가 아니라, 이미 모아 둔 논문 가운데 지금 다루는 주제와 맞닿는 것을 다시 찾아내는 단계였습니다. 범용 AI에게 물으면 답은 빠르게 나오지만, 그 답의 출처는 제가 검토한 자료가 아니고 존재하지 않는 문헌이 섞일 위험도 있습니다. 그래서 직접 모은 160여 편의 논문만을 근거로 답하고, 근거를 찾지 못하면 찾지 못했다고 답하는 시스템을 구축했습니다. AI가 논문을 대신 읽어 주는 것이 목표가 아닙니다. 사람이 원문을 확인하러 가야 할 지점을 빠르게 좁혀 주는 것이 이 시스템의 역할입니다.',
+    how:'보유 논문을 AI가 검색할 수 있는 지식베이스로 변환하고, API로 언어 모델과 연결한 뒤, 응답 역할과 인용 규칙을 별도로 설계했습니다. 구축 과정에서 기본 설정으로는 한국어 논문이 제대로 검색되지 않는다는 점을 확인해 문서를 색인하는 엔진을 교체했고, 2단으로 편집된 논문에서 본문 추출 순서가 뒤섞이는 문제도 확인했습니다. 시험 운영에서는 원문에 있는 표본 수를 찾지 못한 사례와 통계 결과의 방향을 반대로 요약한 사례가 한 건씩 나왔습니다. 이 두 건을 근거로, 시스템이 후보를 찾으면 사람이 원문과 대조하고 그 다음에 글로 옮기는 검증 단계를 작업 절차에 고정했습니다. 사용한 도구의 이름, 설정값, 프롬프트 원문은 공개하지 않습니다.',
+    stack:['LLM API 연동','RAG · 문서 임베딩','역할 · 인용 규칙 설계','로컬 지식베이스 운영','원문 대조 검증 절차']
+  },
+  {
+    id:'jax01', name:'JAX-01', sub:'실행 전에 사람의 승인을 거치는 업무 위임 Agent',
+    cat:'ai', art:'gate', cap:'계획 → 승인 → 실행',
+    date:'2026-10', dateEst:false, dateLabel:'구축',
+    status:'private', statusLabel:'실행 중 · 개인 환경에서 운영 (비공개)',
+    url:'', repo:'',
+    why:'AI Agent에 대한 설명은 대부분 「무엇까지 자동으로 처리할 수 있는가」에 맞춰져 있습니다. 그러나 실제 업무에 넣을 때 먼저 정해야 하는 것은 「어디에서 반드시 멈추고 사람에게 물어야 하는가」입니다. JAX-01은 이 질문을 글로 주장하는 대신 직접 구현해서 확인하려고 만든 Agent입니다. AI에게 조심하라고 지시하는 것과, 구조상 승인 없이는 실행되지 않게 만드는 것이 어떻게 다른지를 코드 수준에서 확인하는 것이 목적이었습니다.',
+    how:'업무를 입력하면 Agent가 사람이 맡을 부분과 AI에 맡길 부분을 나눈 계획을 세우고, 결과를 저장하는 도구를 호출하려는 시점에 실행이 멈춥니다. 이때 승인 화면에는 계획 내용 전체가 읽을 수 있는 형태로 표시됩니다. 내용을 읽을 수 없는 상태에서 누르는 승인은 형식에 그친다고 판단했기 때문입니다. 거절하면 Agent가 같은 도구를 다시 시도하지 못하게 막았고, 기존 파일 덮어쓰기 방지, 외부 추적 기능 기본 차단, 라이브러리 버전 고정을 함께 적용했습니다. 승인 경로와 거절 경로는 각각 따로 시험해 동작을 확인했습니다. 업무를 나누는 판단 기준과 프롬프트는 공개하지 않습니다.',
+    stack:['Python','LLM API 연동','Agent 도구 호출','Human-in-the-loop 승인 게이트']
+  },
+  {
+    id:'seismograph', name:"Jane's Seismograph", sub:'집필 · 사업 · 학업을 한 화면에서 추적하는 개인 운영 대시보드',
+    cat:'work', art:'wave', cap:'누적 · 진행 시각화',
+    date:'2026-10-28', dateEst:false, dateLabel:'개편',
+    status:'private', statusLabel:'운영 중 · 개인용 (비공개)',
+    url:'', repo:'',
+    why:'직장, 대학원, 사업, 여러 채널의 집필을 동시에 진행하면 무엇이 얼마나 진행됐는지가 흩어져서 한눈에 보이지 않습니다. 기존 협업 도구로도 기록은 할 수 있었지만, 필요한 화면과 집계 방식을 원하는 대로 바꿀 수는 없었습니다. 그래서 추적할 항목과 화면 배치를 직접 정의한 전용 대시보드를 만들었습니다. 설계 기준은 두 가지였습니다. 첫째는 쌓이는 것과 끝나 가는 것이 숫자와 그림으로 바로 보여야 한다는 것이고, 둘째는 시기에 따라 우선순위가 바뀌면 화면 배치도 함께 바뀌어야 한다는 것입니다.',
+    how:'서버 없이 단일 파일로 동작하고 데이터는 브라우저 안에만 저장됩니다. 사업, 학업, 개인 기록이 함께 들어가는 도구이기 때문에 서버 동기화는 의도적으로 넣지 않았고, 기기 간 이동은 JSON 내보내기와 불러오기로 처리합니다. 실제로 쓰면서 구조를 여러 차례 바꿨기 때문에, 이전 버전의 데이터를 새 구조로 옮기는 변환기를 파일 안에 내장해 버전을 올려도 기록이 끊기지 않게 했습니다. 모든 명칭과 일정은 데이터 수정 화면에서 직접 고칠 수 있고, 삭제한 항목은 일정 기간 안에 복원할 수 있습니다. 세부 메뉴 구성과 집계 규칙은 공개하지 않습니다.',
+    stack:['localStorage 스키마','JSON 백업 · 복원','버전 간 데이터 이관','누적 · 진행 시각화']
+  },
+  {
+    id:'taskboard', name:'Task Board', sub:'반복 업무와 프로젝트 과제를 함께 관리하는 업무 보드',
+    cat:'work', art:'board', cap:'4개 영역 · 회차별 기록',
+    date:'2026-10', dateEst:false, dateLabel:'최종 개정',
+    status:'private', statusLabel:'운영 중 · 21차 버전 (비공개)',
+    url:'', repo:'',
+    why:'실무에서는 일회성 업무, 주기적으로 돌아오는 정기 업무, 여러 주에 걸친 프로젝트 과제가 한꺼번에 움직입니다. 범용 할 일 앱은 이 세 가지를 같은 목록으로 다루기 때문에, 오늘 무엇부터 해야 하는지를 매번 사람이 다시 계산해야 했습니다. 이 판단에 드는 인지 비용을 줄이는 것을 목표로, 항목별 마감을 입력해 두면 오늘의 순서와 단계별 일정이 자동으로 집계되는 업무 보드를 직접 설계했습니다. 실제 업무에 쓰면서 21차 버전까지 고쳤습니다.',
+    how:'개인 업무, 프로젝트 과제, 휴식, 전체 현황의 네 영역으로 구성했고, 한 영역에서 순서를 바꾸면 나머지 화면에 동시에 반영됩니다. 운영 중에 정기 업무를 완료 처리하면 지난 회차의 메모가 함께 지워지는 설계 결함을 발견했고, 이후 회차별 기록을 보존하는 구조로 데이터 모델을 바꿨습니다. 오류 메시지 없이 데이터가 사라지는 유형의 결함이었기 때문에, 그 뒤로는 수정할 때마다 실제 클릭 흐름을 재현해 확인하는 검증 절차를 두었습니다. 순서 변경은 마우스와 터치에서 같은 방식으로 동작하도록 공용 드래그 처리로 구현했습니다. 업무 내용이 담기는 도구이므로 화면과 데이터는 공개하지 않습니다.',
+    stack:['localStorage 스키마','JSON 백업 · 복원','회차별 기록 보존 모델','드래그 정렬 (마우스 · 터치 공용)']
+  },
+  {
+    id:'dialog', name:'흔들리는 날의 대화', sub:'자신감이 흔들리는 날, 생각을 점검하도록 돕는 대화 도구',
+    cat:'balance', art:'dialog', cap:'규칙 기반 대화 · 자기 점검',
+    date:'2026-12-13', dateEst:false, dateLabel:'제작',
+    status:'private', statusLabel:'시험 운영 중 · 개인용 (비공개)',
+    url:'', repo:'',
+    why:'컨디션이나 상황에 따라 「할 수 있다」는 판단이 「잘못된 길인 것 같다」로 빠르게 바뀌는 날이 있습니다. 이런 날에는 판단의 근거가 바뀐 것이 아니라 상태가 바뀐 경우가 많지만, 당사자는 그 둘을 구분하기 어렵습니다. 그 구분을 혼자서도 할 수 있도록, 흔들리는 순간에 열어서 생각을 점검하고 지지도 함께 받을 수 있는 대화 도구를 직접 기획했습니다. 기분을 잠시 달래려고 만든 것이 아닙니다. 일과 학업과 사업을 병행하는 일상에서 판단의 균형을 유지하기 위해 의도적으로 설계한 자기조절 장치이며, 점검 절차는 인지행동 접근의 방식을 바탕으로 구성했습니다.',
+    how:'외부 AI 모델을 연결하지 않은 규칙 기반 구조입니다. 사용자가 문장으로 입력하면 키워드로 의도를 분류하고, 분류 결과를 사용자에게 되물어 확인한 뒤 다음 단계로 넘어갑니다. 분류하지 못한 입력은 선택지로 다시 묻습니다. 위기 상황을 나타내는 표현이 감지되면 일반 흐름을 중단하고 전문 상담 기관 안내로 전환하는 분기를 따로 두었습니다. 사용자가 미리 저장해 둔 자기 기록은 대화 중에 다시 제시되고, 모든 기록은 기기 안에만 저장되며, 백업을 불러올 때는 기존 기록을 덮어쓰지 않고 합치는 방식으로 처리합니다. 대화의 단계 구성과 문구는 공개하지 않습니다.',
+    stack:['규칙 기반 대화 엔진','키워드 의도 분류','위기 표현 감지 분기','기기 내 저장 · 병합형 백업']
+  },
+  {
+    id:'mint', name:"Jane's Mint", sub:'정해진 기간을 완주하기 위한 시간 누적 시각화 PWA',
+    cat:'balance', art:'stack', cap:'시간의 누적 · 시각화',
+    date:'2026-12-02', dateEst:false, dateLabel:'PWA 전환',
+    status:'private', statusLabel:'운영 중 · 개인용 (비공개)',
+    url:'', repo:'',
+    why:'기한이 정해진 일을 끝까지 해내는 데 필요한 것은 의지보다 「지금까지 얼마나 왔는지」를 확인할 수 있는 수단이라고 판단했습니다. 시간은 지나가도 흔적이 남지 않기 때문에, 이미 버틴 시간은 체감되지 않고 남은 시간만 크게 보이기 쉽습니다. 그래서 지나간 시간을 화면 위에 쌓이는 형태로 바꿔 보여 주는 도구를 직접 기획했습니다. 금액이나 수치를 확인하려는 용도가 아닙니다. 하루하루를 완주하고 있다는 사실을 스스로에게 보여 주어 동기와 평정을 유지하기 위한 자기조절 장치로 설계했습니다.',
+    how:'휴대전화 홈 화면에 설치해 앱처럼 실행되는 PWA로 구성했고, 서버와 계정 없이 동작합니다. 지나온 기간과 남은 기간은 서로 다른 규칙으로 계산합니다. 남은 기간은 주말, 공휴일, 휴가를 제외하고 세며, 이를 위해 2026~2027년 공휴일 데이터를 계산에 반영했습니다. 누적을 표현하는 요소에는 화면을 누르면 반응하는 물리 기반 모션을 넣었고, 표현 방식을 여러 차례 바꿔 시험한 뒤 기기 성능과 표현 수준 사이의 절충점을 정했습니다. 무엇을 어떤 모습으로 쌓는지는 공개하지 않습니다.',
+    stack:['PWA · Service Worker','근무일 · 공휴일 계산 로직','시간 기반 상태 전환','물리 기반 모션']
+  },
   {
     id:'beonjim', name:'번짐 Beonjim', sub:'한 번의 입력으로 연쇄를 만드는 캐주얼 웹 게임',
     cat:'daily', art:'ripple', cap:'연쇄 반응 · 캐주얼 웹 게임',
@@ -296,6 +377,16 @@ const APPS = [
     why:'쉬려고 켠 게임이 오히려 자원을 더 쓰게 만드는 경우가 많습니다. 대부분의 캐주얼 게임이 지속적인 입력과 실시간 판단을 요구하기 때문입니다. 소진된 상태에서는 그 요구 자체가 부담이 되어, 휴식이 아니라 또 하나의 과업이 됩니다. 번짐은 이 지점을 뒤집어 설계했습니다. 사용자의 입력을 한 판당 단 한 번으로 제한하고, 그 뒤의 시간은 전부 지켜보는 시간으로 만들었습니다. 결정은 한 번뿐이지만 그 결과는 길게 이어지고, 실패해도 잃는 것이 없으며, 다시 누르면 됩니다. 판단 비용은 최소로 두되 시각적 보상은 크게 남기는 것이 이 게임의 유일한 설계 목표였습니다.',
     how:'화면을 누르면 그 자리에 원이 생성되고, 원의 반경 안에 들어온 점은 그 위치에서 다시 원으로 전환됩니다. 연쇄를 위한 별도 로직은 없습니다. 이 전환 규칙 하나만으로 파급이 발생하도록 만들었습니다. 원은 확장·유지·소멸의 세 상태를 순환하며, 유지 구간의 길이가 연쇄의 성패를 가르는 핵심 변수입니다. 난이도는 단계별 표를 나열하지 않고 파라미터 생성 함수로 처리했습니다. 단계 번호를 넣으면 점의 개수, 이동 속도, 번짐 반경, 유지 시간, 궤적의 곡률을 반환하는 구조라, 8단계마다 성격이 바뀌고 45단계 이후로는 조건이 겹치며 무한히 이어집니다. 진행도는 서버 없이 클라이언트에 저장해 로그인 없이 각자의 기록이 유지되도록 했고, 서비스워커로 정적 자원을 캐싱해 접속이 끊긴 상태에서도 실행됩니다.',
     stack:['Canvas 2D 렌더링','상태 기계 기반 연쇄 판정','파라미터 생성형 난이도','PWA · Service Worker','클라이언트 진행도 저장','GitHub Pages 배포']
+  },
+  {
+    id:'aivsme', name:'AI vs 나', sub:'같은 상황에서 사람과 AI의 선택을 나란히 비교하는 체험형 콘텐츠',
+    cat:'business', art:'versus', cap:'5개 상황 · 선택 비교',
+    date:'2026-08', dateEst:false, dateLabel:'배포',
+    status:'open', statusLabel:'공개 상태 · 상시 운영하지 않음',
+    url:'', repo:'',
+    why:'AI 활용 교육에서 가장 전달하기 어려운 내용은 「AI의 판단과 내 판단이 어디에서 갈리는가」입니다. 이 차이는 설명으로는 잘 전달되지 않기 때문에, 직접 선택해 보고 그 차이를 눈으로 확인하는 체험형 콘텐츠로 만들었습니다. 정답을 맞히는 퀴즈가 아니라 자신의 판단 기준을 돌아보게 하는 것이 설계 목표입니다.',
+    how:'다섯 개의 상황에서 사용자가 먼저 선택하면 AI의 선택이 나란히 공개되고, 마지막에 상황별 돌아보기와 종합 결과가 제시됩니다. 사람의 선택과 AI의 선택은 색으로 구분해 어느 쪽인지 바로 읽히게 했습니다. 제작 과정의 역할 분담도 기록해 둡니다. 상황과 AI의 판단 내용은 AI가 생성한 초안을 바탕으로 했고, 게임 형식, 화면 구성, 안내 문구, 결과 유형의 이름은 직접 정했습니다.',
+    stack:['GitHub Pages 배포','React (CDN 트랜스파일)','라운드별 채점 로직']
   },
   {
     id:'alive', name:'생존신고소', sub:'하루 한 번 도장으로 안부를 남기는 앱',
@@ -327,6 +418,26 @@ const APPS = [
     why:'검사를 외부 설문 플랫폼에 올려두면 두 가지가 남의 손에 넘어갑니다. 첫째는 문항과 채점 키입니다. 검사 도구의 핵심 자산이 제3자 서버에 상주하고, 반출 가능 여부와 형식이 그쪽 정책에 달립니다. 둘째는 결과 화면입니다. 이 화면이 곧 리드 전환 지점인데 문구 하나 고칠 권한이 없었습니다. 구독이 끊기거나 서비스가 종료되면 검사 자체가 멈추는 벤더 종속(vendor lock-in) 구조라고 판단했습니다. 그래서 외부 런타임 의존성이 없는 정적 배포로 옮겨 문항·채점 로직·결과 화면의 통제권을 전부 회수했습니다. 전환 비용은 지금 한 번 치르는 개발 시간이고, 종속 비용은 서비스가 존재하는 내내 발생합니다.',
     how:'7개 문항의 응답을 AI 수용도와 판단 주체성 두 축의 점수로 환산해 네 개 유형에 배정합니다. 배포 전에 가능한 응답 조합 16,384건을 전수 채점해 동점과 이상치가 없는지 확인했습니다.',
     stack:['GitHub Pages 배포','React (CDN 트랜스파일)','2축 문항 채점 알고리즘']
+  },
+  {
+    id:'timeline', name:'퇴근 타임라인', sub:'하루 근무의 진행을 장면의 변화로 보여 주는 화면',
+    cat:'balance', art:'timeline', cap:'하루의 진행 · 장면 전환',
+    date:'2026-11', dateEst:false, dateLabel:'제작',
+    status:'private', statusLabel:'개인용으로 사용 중 (비공개)',
+    url:'', repo:'',
+    why:'근무 시간의 후반부로 갈수록 남은 시간은 실제보다 길게 느껴지고 집중은 흐트러집니다. 시계는 남은 시간을 숫자로만 알려 주기 때문에 이 체감을 바꾸지 못합니다. 그래서 하루의 진행을 숫자가 아닌 장면의 변화로 보여 주어, 지금 하루의 어디쯤에 있는지를 한눈에 확인하고 호흡을 고를 수 있는 화면을 직접 기획했습니다. 근무 중의 리듬을 유지하기 위해 의도적으로 설계한 자기조절 도구입니다.',
+    how:'근무 일정은 「당일 변경, 특별 근무 기간, 기본 근무」의 우선순위로 판정하고, 공휴일, 대체공휴일, 휴가, 점심시간을 계산에 반영합니다. 설정 화면에는 잘못된 입력을 걸러 내는 검증을 넣었습니다. 오래 켜 두는 화면이라는 점을 고려해 화면 잔상 방지 처리, 움직임 줄이기 설정 대응, 작은 창 모드를 포함했습니다. 설정은 브라우저 안에만 저장되고 외부로 전송되지 않습니다. 장면의 구성과 연출은 공개하지 않습니다.',
+    stack:['시간 기반 상태 전환','근무일 · 공휴일 계산 로직','입력 검증','기기 내 설정 저장']
+  },
+  {
+    id:'voyage', name:'항해 일지', sub:'하루가 초기화되지 않고 전날에서 이어지는 기록 화면',
+    cat:'balance', art:'route', cap:'이어지는 하루 · 기록',
+    date:'2026-11', dateEst:false, dateLabel:'제작',
+    status:'private', statusLabel:'개인용으로 사용 중 (비공개)',
+    url:'', repo:'',
+    why:'같은 일과가 매일 반복되면 하루가 끝날 때마다 처음으로 되돌아가는 것처럼 느껴지고, 그 감각이 일을 지속하는 힘을 깎습니다. 이 화면은 하루가 초기화되지 않고 전날에서 이어지도록 설계했습니다. 반복되는 일과를 「다시 시작」이 아니라 「이어 가기」로 인식하게 만드는 것이 목적이며, 긴 일정을 지치지 않고 이어 가기 위해 의도적으로 만든 도구입니다.',
+    how:'날짜를 기준으로 환경 조건을 고정해, 같은 날에는 언제 열어도 같은 상태가 재현되도록 했습니다. 전날의 종료 지점이 다음 날의 시작 지점이 되도록 상태를 이어서 저장합니다. 지도 위의 이동에는 영역 경계 판정을 넣어 갈 수 없는 영역을 구분했고, 화면에 표시되는 지리 정보의 연도와 수치는 사실 여부를 확인해 넣었습니다. 진행 중에 일어나는 사건과 연출의 내용은 공개하지 않습니다.',
+    stack:['날짜 기반 시드 고정','상태 이어 저장','영역 경계 판정 (폴리곤)','시간 기반 상태 전환']
   }
 ];
 
@@ -393,6 +504,124 @@ const ART = {
     s += '<g class="pulse"><circle cx="'+cx+'" cy="'+cy+'" r="12" fill="'+c+'" fill-opacity=".18"/>'+
          '<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="'+c+'"/></g>';
     return s+'</svg>';
+  },
+  graph(c){
+    const docs = [[14,18],[86,16],[10,56],[90,58],[28,90],[74,90]];
+    const hit = [0,1,3,4];
+    let s = '<svg viewBox="0 0 100 100" aria-hidden="true">';
+    docs.forEach((p,i)=>{
+      const on = hit.includes(i);
+      s += '<line x1="50" y1="50" x2="'+p[0]+'" y2="'+p[1]+'" stroke="'+(on?c:'#2A3D5C')+'" stroke-width="1" '+
+           (on?'stroke-opacity=".6"':'stroke-dasharray="2 3"')+'/>';
+    });
+    docs.forEach((p,i)=>{
+      const on = hit.includes(i);
+      s += '<rect x="'+(p[0]-6)+'" y="'+(p[1]-8)+'" width="12" height="16" rx="1.5" '+
+           'fill="'+(on?c:'none')+'" fill-opacity="'+(on?.75:0)+'" stroke="'+(on?'none':'#2A3D5C')+'" stroke-width="1"/>';
+    });
+    s += '<g class="pulse"><circle cx="50" cy="50" r="13" fill="'+c+'" fill-opacity=".14"/>'+
+         '<circle cx="50" cy="50" r="6" fill="'+c+'"/></g>';
+    return s+'</svg>';
+  },
+  gate(c){
+    return '<svg viewBox="0 0 100 100" aria-hidden="true">'+
+      '<line x1="6" y1="50" x2="34" y2="50" stroke="'+c+'" stroke-width="1.4" stroke-opacity=".7"/>'+
+      '<circle cx="8" cy="50" r="4" fill="'+c+'"/>'+
+      '<g class="pulse"><rect x="38" y="38" width="24" height="24" transform="rotate(45 50 50)" fill="'+c+'" fill-opacity=".14" stroke="'+c+'" stroke-width="1.4"/>'+
+      '<path d="M44 50l4.5 4.5L57 46" fill="none" stroke="'+c+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>'+
+      '<line x1="67" y1="50" x2="88" y2="50" stroke="'+c+'" stroke-width="1.4" stroke-opacity=".7"/>'+
+      '<rect x="86" y="43" width="10" height="14" rx="1.5" fill="'+c+'" fill-opacity=".8"/>'+
+      '<path d="M50 68v14h30" fill="none" stroke="#2A3D5C" stroke-width="1.2" stroke-dasharray="2 3"/>'+
+      '<path d="M82 78l6 4-6 4" fill="none" stroke="#2A3D5C" stroke-width="1.2"/>'+
+      '<text x="50" y="22" font-family="monospace" font-size="7" fill="#5A7096" text-anchor="middle">승인</text></svg>';
+  },
+  wave(c){
+    const bars = [10,16,14,22,20,30,28,38,44];
+    let s = '<svg viewBox="0 0 100 100" aria-hidden="true">'+
+      '<line x1="4" y1="92" x2="96" y2="92" stroke="#2A3D5C" stroke-width="1"/>';
+    bars.forEach((h,i)=>{
+      s += '<rect x="'+(7+i*10)+'" y="'+(92-h)+'" width="6" height="'+h+'" fill="'+c+'" fill-opacity="'+(.18+i*.06)+'"/>';
+    });
+    s += '<polyline points="4,34 16,34 21,22 27,46 33,14 39,40 45,30 52,34 96,34" fill="none" stroke="'+c+'" stroke-width="1.5" stroke-linejoin="round"/>'+
+         '<g class="pulse"><circle cx="33" cy="14" r="3.4" fill="'+c+'"/></g>';
+    return s+'</svg>';
+  },
+  board(c){
+    const fill = [[0,0],[0,1],[1,0],[2,0],[2,1],[2,2],[3,1]];
+    let s = '<svg viewBox="0 0 100 100" aria-hidden="true">';
+    for(let k=0;k<4;k++){
+      const x = 6 + (k%2)*46, y = 6 + Math.floor(k/2)*46;
+      s += '<rect x="'+x+'" y="'+y+'" width="42" height="42" fill="'+c+'" fill-opacity="'+(k===0?.08:.02)+'" stroke="#2A3D5C" stroke-width="1"/>';
+      for(let r=0;r<3;r++){
+        const on = fill.some(p=>p[0]===k && p[1]===r);
+        s += '<rect x="'+(x+6)+'" y="'+(y+8+r*10)+'" width="'+(on?30:22)+'" height="5" rx="2.5" '+
+             'fill="'+(on?c:'none')+'" fill-opacity="'+(on?(.9-r*.2):0)+'" stroke="'+(on?'none':'#2A3D5C')+'" stroke-width="1"/>';
+      }
+    }
+    return s+'</svg>';
+  },
+  dialog(c){
+    return '<svg viewBox="0 0 100 100" aria-hidden="true">'+
+      '<path d="M8 14h50a5 5 0 0 1 5 5v20a5 5 0 0 1-5 5H24l-9 8v-8H8a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5z" fill="none" stroke="#2A3D5C" stroke-width="1.2"/>'+
+      '<line x1="12" y1="25" x2="50" y2="25" stroke="#3A5078" stroke-width="2" stroke-linecap="round"/>'+
+      '<line x1="12" y1="33" x2="38" y2="33" stroke="#3A5078" stroke-width="2" stroke-linecap="round"/>'+
+      '<g class="pulse"><path d="M42 52h50a5 5 0 0 1 5 5v20a5 5 0 0 1-5 5h-7v8l-9-8H42a5 5 0 0 1-5-5V57a5 5 0 0 1 5-5z" fill="'+c+'" fill-opacity=".14" stroke="'+c+'" stroke-width="1.4"/>'+
+      '<line x1="46" y1="63" x2="86" y2="63" stroke="'+c+'" stroke-width="2" stroke-linecap="round"/>'+
+      '<line x1="46" y1="71" x2="72" y2="71" stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-opacity=".6"/></g></svg>';
+  },
+  stack(c){
+    const rows = 7, done = 5;
+    let s = '<svg viewBox="0 0 100 100" aria-hidden="true">';
+    for(let i=0;i<rows;i++){
+      const y = 84 - i*11, on = i < done;
+      const w = 64 - (i%2)*6, x = 18 + (i%3)*3;
+      s += '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="7" rx="1.5" '+
+           'fill="'+(on?c:'none')+'" fill-opacity="'+(on?(.35+i*.13):0)+'" stroke="'+(on?'none':'#2A3D5C')+'" stroke-width="1" '+
+           (on?'':'stroke-dasharray="2 3"')+'/>';
+    }
+    s += '<line x1="8" y1="94" x2="92" y2="94" stroke="#2A3D5C" stroke-width="1"/>'+
+         '<g class="pulse"><rect x="24" y="8" width="56" height="7" rx="1.5" fill="'+c+'" fill-opacity=".9"/></g>';
+    return s+'</svg>';
+  },
+  versus(c){
+    return '<svg viewBox="0 0 100 100" aria-hidden="true">'+
+      '<line x1="50" y1="6" x2="50" y2="94" stroke="#2A3D5C" stroke-width="1" stroke-dasharray="2 3"/>'+
+      '<circle cx="27" cy="50" r="19" fill="'+c+'" fill-opacity=".16" stroke="'+c+'" stroke-width="1.4"/>'+
+      '<g class="pulse"><circle cx="27" cy="50" r="6" fill="'+c+'"/></g>'+
+      '<rect x="54" y="31" width="38" height="38" fill="none" stroke="#5A7096" stroke-width="1.4"/>'+
+      '<rect x="67" y="44" width="12" height="12" fill="#5A7096"/>'+
+      '<text x="27" y="88" font-family="monospace" font-size="7" fill="#5A7096" text-anchor="middle">나</text>'+
+      '<text x="73" y="88" font-family="monospace" font-size="7" fill="#5A7096" text-anchor="middle">AI</text></svg>';
+  },
+  timeline(c){
+    let s = '<svg viewBox="0 0 100 100" aria-hidden="true">'+
+      '<line x1="6" y1="56" x2="94" y2="56" stroke="#2A3D5C" stroke-width="1.2"/>'+
+      '<line x1="6" y1="56" x2="64" y2="56" stroke="'+c+'" stroke-width="2"/>';
+    [6,28,50,72,94].forEach((x,i)=>{
+      const on = x <= 64;
+      s += '<line x1="'+x+'" y1="50" x2="'+x+'" y2="62" stroke="'+(on?c:'#2A3D5C')+'" stroke-width="1.2"/>';
+    });
+    s += '<path d="M6 40 Q50 -6 94 40" fill="none" stroke="#2A3D5C" stroke-width="1" stroke-dasharray="2 3"/>'+
+         '<g class="pulse"><circle cx="64" cy="56" r="10" fill="'+c+'" fill-opacity=".16"/>'+
+         '<circle cx="64" cy="56" r="4.5" fill="'+c+'"/></g>'+
+         '<circle cx="72" cy="23" r="5" fill="'+c+'" fill-opacity=".55"/>'+
+         '<rect x="10" y="72" width="80" height="5" rx="2.5" fill="none" stroke="#2A3D5C" stroke-width="1"/>'+
+         '<rect x="10" y="72" width="52" height="5" rx="2.5" fill="'+c+'" fill-opacity=".6"/>';
+    return s+'</svg>';
+  },
+  route(c){
+    const stops = [[12,78],[34,58],[52,70],[70,40]];
+    let s = '<svg viewBox="0 0 100 100" aria-hidden="true">'+
+      '<path d="M12 78 Q22 56 34 58 T52 70 T70 40" fill="none" stroke="'+c+'" stroke-width="1.5" stroke-opacity=".8"/>'+
+      '<path d="M70 40 Q80 22 92 16" fill="none" stroke="#2A3D5C" stroke-width="1.2" stroke-dasharray="2 3"/>';
+    stops.forEach((p,i)=>{
+      if(i < stops.length-1) s += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.4" fill="'+c+'" fill-opacity="'+(.45+i*.18)+'"/>';
+    });
+    s += '<circle cx="92" cy="16" r="3.4" fill="none" stroke="#2A3D5C" stroke-width="1.2"/>'+
+         '<g class="pulse"><circle cx="70" cy="40" r="10" fill="'+c+'" fill-opacity=".16"/>'+
+         '<circle cx="70" cy="40" r="4.5" fill="'+c+'"/></g>'+
+         '<path d="M6 92 Q18 88 30 92 T54 92 T78 92 T96 92" fill="none" stroke="#2A3D5C" stroke-width="1"/>';
+    return s+'</svg>';
   }
 };
 
@@ -400,7 +629,7 @@ const ART = {
 const uniq = [...new Set(APPS.flatMap(a=>a.stack))];
 const days = Math.max(1, Math.floor((Date.now()-new Date(FIRST_BUILD+'T00:00:00+09:00'))/864e5));
 $('#heroMeta').innerHTML =
-  '개발 앱 <b>'+APPS.length+'</b><i>／</i>운영 중 <b>'+APPS.filter(a=>a.status==='live').length+'</b>'+
+  '개발 항목 <b>'+APPS.length+'</b><i>／</i>운영 · 사용 중 <b>'+APPS.filter(a=>a.status==='live'||a.status==='private').length+'</b>'+
   '<i>／</i>활용 기술 <b>'+uniq.length+'</b><i>／</i>최초 개발일 이후 <b>'+days+'</b>일';
 $('#foot').textContent = 'Peoplequake Lab 개발 허브 사이트입니다 ㅣ Peoplequake Lab · GitHub Pages';
 
@@ -416,8 +645,8 @@ APPS.forEach((a,i)=>{
   b.style.transitionDelay = (i*90)+'ms';
   b.innerHTML =
     '<span class="c-top"><span class="c-cat">'+cat.en+' ／ '+cat.label+'</span>'+
-      '<span class="c-state '+(a.status==='live'?'live':'')+'"><i></i>'+
-      (a.status==='live'?'운영 중':'배포 보류')+'</span></span>'+
+      '<span class="c-state '+a.status+'"><i></i>'+
+      STATES[a.status].short+'</span></span>'+
     '<span class="c-art">'+ART[a.art](raw)+'</span>'+
     '<span class="c-cap">'+a.cap+'</span>'+
     '<span class="c-name">'+a.name+'</span>'+
@@ -462,7 +691,7 @@ function openDetail(id){
       '<div class="tags">'+a.stack.map(s=>'<span class="tag">'+s+'</span>').join('')+'</div>'+
       '<div class="acts">'+
         (a.url?'<a class="act" href="'+a.url+'" target="_blank" rel="noopener">앱 열기 ↗</a>'
-              :'<span class="act off">미배포 </span>')+
+              :'<span class="act off">'+STATES[a.status].link+'</span>')+
         (a.repo?'<a class="act ghost" href="https://github.com/'+a.repo+'" target="_blank" rel="noopener">저장소 ↗</a>':'')+
       '</div></div>';
   detail.classList.add('on');
