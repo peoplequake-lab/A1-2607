@@ -153,6 +153,7 @@ body.ready .card{opacity:1;transform:none;transition:border-color .25s,transform
   display:none;
 }
 .detail.on{display:block;animation:fade .35s ease}
+.grid > .detail{grid-column:1/-1;margin-top:0;scroll-margin-top:16px}
 @keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .d-head{
   display:flex;justify-content:space-between;align-items:center;gap:14px;
@@ -162,7 +163,7 @@ body.ready .card{opacity:1;transform:none;transition:border-color .25s,transform
 .d-head h3 em{font-style:normal;font-size:13px;color:var(--text-2);font-weight:400;margin-left:9px}
 .d-close{
   font-family:var(--mono);font-size:11px;background:none;border:1px solid var(--line);
-  color:var(--text-2);padding:6px 13px;cursor:pointer;transition:color .2s,border-color .2s;
+  color:var(--text-2);padding:6px 13px;cursor:pointer;white-space:nowrap;flex:none;transition:color .2s,border-color .2s;
 }
 .d-close:hover{color:var(--text);border-color:#33496B}
 .d-body{padding:26px 26px 30px;display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:0 46px;align-items:start}
@@ -193,21 +194,22 @@ section{margin-top:78px}
 .sec-head span{font-family:var(--mono);font-size:10px;letter-spacing:.17em;color:var(--dim)}
 .sec-note{color:var(--dim);font-size:13px;margin-bottom:22px;max-width:62ch}
 
-.matrix{border:1px solid var(--line);background:var(--surface);overflow-x:auto}
-.mx-row{display:grid;grid-template-columns:minmax(210px,1fr) repeat(var(--cols),46px) 50px;min-width:calc(210px + var(--cols)*46px + 50px);border-bottom:1px solid var(--line-soft)}
+/* 매트릭스는 카드 영역(1120px)보다 넓게 쓴다 — 앱 이름을 가로로 읽히게 하기 위해 */
+.matrix{border:1px solid var(--line);background:var(--surface);overflow-x:auto;
+  position:relative;left:50%;transform:translateX(-50%);width:min(1360px,calc(100vw - 48px))}
+.mx-row{display:grid;grid-template-columns:minmax(190px,1.5fr) repeat(var(--cols),minmax(76px,1fr)) 52px;min-width:calc(190px + var(--cols)*76px + 52px);border-bottom:1px solid var(--line-soft)}
 .mx-row:last-child{border-bottom:0}
 .mx-row.head{border-bottom:1px solid var(--line);background:var(--surface-2)}
 .mx-row.band{background:rgba(34,52,79,.3)}
-.mx-row.band .mx-lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.17em;color:var(--brass);padding:11px 18px}
-.mx-lab{padding:11px 18px;font-size:14px;color:var(--text-2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:sticky;left:0;z-index:1;background:var(--surface)}
+.mx-row.band .mx-lab{font-family:var(--mono);font-size:11px;letter-spacing:.17em;color:var(--brass);padding:11px 18px}
+.mx-lab{padding:11px 18px;font-size:14px;color:var(--text-2);min-width:0;line-height:1.4;word-break:keep-all;position:sticky;left:0;z-index:1;background:var(--surface)}
 .mx-row.head .mx-lab{background:var(--surface-2)}
 .mx-row.band .mx-lab{background:#111C2F}
-.mx-row.head .mx-lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.17em;color:var(--dim);padding:13px 18px}
+.mx-row.head .mx-lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;color:var(--dim);padding:13px 18px;align-self:center}
 .mx-cell{border-left:1px solid var(--line-soft);display:grid;place-items:center}
 .mx-row.head .mx-cell{
-  border-left-color:var(--line);font-family:var(--mono);font-size:10px;color:var(--text-2);
-  padding:14px 0;line-height:1.2;white-space:nowrap;cursor:pointer;transition:color .2s;
-  writing-mode:vertical-rl;place-items:center start;min-height:150px;
+  border-left-color:var(--line);font-family:var(--sans);font-size:12px;font-weight:500;color:var(--text);
+  padding:14px 3px;line-height:1.35;text-align:center;word-break:keep-all;cursor:pointer;transition:color .2s;
 }
 .mx-row.head .mx-cell:hover{color:var(--brass)}
 .dot{width:10px;height:10px;background:transparent;border:1px solid #263752;transform:scale(.35);opacity:0;
@@ -216,18 +218,34 @@ section{margin-top:78px}
 body.ready .dot{transform:scale(1);opacity:1}
 .matrix[data-hot] .dot.on{background:#2B3D5C}
 .matrix[data-hot] .dot.on.hot{background:var(--brass);box-shadow:0 0 0 4px rgba(212,172,85,.14)}
-.mx-count{border-left:1px solid var(--line-soft);display:grid;place-items:center;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
-.mx-row.head .mx-count{border-left-color:var(--line);font-size:9.5px;letter-spacing:.12em}
+.mx-count{border-left:1px solid var(--line-soft);display:grid;place-items:center;font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+.mx-row.head .mx-count{border-left-color:var(--line);font-size:10.5px;letter-spacing:.12em}
 .mx-legend{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:12px}
 
 footer{margin:70px 0 0;padding:24px 0 60px;border-top:1px solid var(--line-soft)}
 footer p{font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.9}
+footer .f-brand{font-family:var(--sans);font-size:13px;color:var(--text-2);font-weight:500;margin-bottom:6px}
+footer .f-legal{font-family:var(--sans);font-size:12px;max-width:70ch}
+
+/* ─── 맨 위로 버튼 ─── */
+.to-top{
+  position:fixed;z-index:50;
+  right:calc(22px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));
+  width:46px;height:46px;border-radius:50%;cursor:pointer;
+  background:rgba(14,22,38,.92);border:1px solid var(--brass);color:var(--brass);
+  display:grid;place-items:center;
+  box-shadow:0 10px 28px -10px rgba(0,0,0,.9);
+  opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .25s,transform .25s,visibility .25s,background .2s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:rgba(212,172,85,.16)}
+.to-top svg{width:18px;height:18px}
 
 /* ─── 반응형 ─── */
 @media(max-width:900px){
   .grid{grid-template-columns:repeat(2,1fr)}
   .wrap{padding:0 22px}
-  .grid > .detail{grid-column:1/-1;margin-top:0;margin-bottom:2px}
   .d-body{grid-template-columns:1fr;gap:0}
   .d-side{border-left:0;padding-left:0;padding-top:6px;margin-top:4px}
 }
@@ -236,9 +254,10 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.9
   .hero{padding:38px 0 24px}
   .grid{grid-template-columns:1fr;gap:14px}
   .card{aspect-ratio:auto;min-height:270px}
-  .mx-row{grid-template-columns:minmax(138px,1fr) repeat(var(--cols),34px) 36px;min-width:calc(138px + var(--cols)*34px + 36px)}
+  .matrix{width:calc(100vw - 44px)}
+  .mx-row{grid-template-columns:minmax(132px,1fr) repeat(var(--cols),76px) 40px;min-width:calc(132px + var(--cols)*76px + 40px)}
   .mx-lab{padding:10px 12px;font-size:12.5px}
-  .mx-row.head .mx-cell{font-size:9.5px;padding:12px 0}
+  .mx-row.head .mx-cell{font-size:11.5px;padding:11px 3px}
   .d-head,.d-body{padding-left:18px;padding-right:18px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -269,8 +288,17 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.9
     <div class="matrix" id="mx"></div>
   </section>
 
-  <footer><p id="foot"></p></footer>
+  <footer>
+    <p class="f-brand">피플퀘이크 랩 Peoplequake Lab™</p>
+    <p class="f-legal">Peoplequake™는 상표 출원 중인 표장입니다. 이 사이트에 실린 글, 도식, 화면 구성은 저작권법의 보호를 받으며, 무단 복제와 배포를 금합니다.</p>
+    <p class="f-legal">Copyright ⓒ Peoplequake Lab. All rights reserved.</p>
+    <p id="foot"></p>
+  </footer>
 </div>
+
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로 이동" title="맨 위로">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
 
 <script>
 /* ══════════════════════════════════════════════════════════════
@@ -632,6 +660,7 @@ $('#heroMeta').innerHTML =
   '개발 항목 <b>'+APPS.length+'</b><i>／</i>운영 · 사용 중 <b>'+APPS.filter(a=>a.status==='live'||a.status==='private').length+'</b>'+
   '<i>／</i>활용 기술 <b>'+uniq.length+'</b><i>／</i>최초 개발일 이후 <b>'+days+'</b>일';
 $('#foot').textContent = 'Peoplequake Lab 개발 허브 사이트입니다 ㅣ Peoplequake Lab · GitHub Pages';
+$('#foot').style.marginTop = '10px';
 
 /* ─── 카드 ─── */
 const grid = $('#grid');
@@ -661,17 +690,18 @@ APPS.forEach((a,i)=>{
 const detail = $('#detail');
 let openId = null;
 
-/* 좁은 화면(카드 1열)에서는 상세를 클릭한 카드 바로 아래로 옮긴다.
-   넓은 화면에서는 원래대로 카드 목록 전체 아래에 둔다. */
-const narrow = window.matchMedia('(max-width:900px)');
+/* 상세는 화면 너비와 상관없이 클릭한 카드가 있는 줄 바로 아래에 연다.
+   (3열이면 그 줄의 마지막 카드 뒤, 1열이면 그 카드 바로 뒤) */
 function placeDetail(){
   if(!openId) return;
-  const card = grid.querySelector('.card[data-id="'+openId+'"]');
-  if(!card) return;
-  if(narrow.matches) card.insertAdjacentElement('afterend', detail);
-  else grid.insertAdjacentElement('afterend', detail);
+  const cards = [...grid.querySelectorAll('.card')].filter(c=>!c.hidden);
+  const idx = cards.findIndex(c=>c.dataset.id===openId);
+  if(idx<0) return;
+  const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+  const last = Math.min(cards.length-1, Math.floor(idx/cols)*cols + cols-1);
+  if(cards[last].nextElementSibling !== detail) cards[last].insertAdjacentElement('afterend', detail);
 }
-narrow.addEventListener('change', placeDetail);
+let rzT; window.addEventListener('resize',()=>{ clearTimeout(rzT); rzT=setTimeout(placeDetail,120); });
 
 function openDetail(id){
   if(openId===id){ closeDetail(); return; }
@@ -696,6 +726,10 @@ function openDetail(id){
       '</div></div>';
   detail.classList.add('on');
   detail.querySelector('.d-close').addEventListener('click',closeDetail);
+  requestAnimationFrame(()=>{
+    const r = detail.getBoundingClientRect();
+    if(r.top > window.innerHeight*0.55 || r.top < 0) detail.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
 }
 function closeDetail(){
   openId=null; detail.classList.remove('on'); detail.innerHTML='';
@@ -767,9 +801,19 @@ new MutationObserver(()=>{
   const hot=mx.getAttribute('data-hot');
   mx.querySelectorAll('.dot.on').forEach(d=>d.classList.toggle('hot',d.dataset.app===hot));
 }).observe(mx,{attributes:true,attributeFilter:['data-hot']});
-mx.querySelectorAll('.mx-row:not(.head) .dot').forEach((d,i)=>{ d.style.transitionDelay=(320+i*30)+'ms'; });
+/* 점은 줄 단위로 순서대로 나타난다 (앱이 늘어도 전체가 1초 안에 끝나도록) */
+mx.querySelectorAll('.mx-row:not(.head):not(.band)').forEach((row,r)=>{
+  row.querySelectorAll('.dot').forEach(d=>{ d.style.transitionDelay=(200+r*30)+'ms'; });
+});
 
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDetail(); });
+
+/* ─── 맨 위로 버튼: 조금 내려가면 나타나고, 누르면 맨 위로 이동 ─── */
+const toTop = $('#toTop');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion:reduce)');
+const syncTop = () => toTop.classList.toggle('show', window.scrollY > 500);
+window.addEventListener('scroll', syncTop, {passive:true}); syncTop();
+toTop.addEventListener('click',()=>window.scrollTo({top:0, behavior: reduceMotion.matches ? 'auto' : 'smooth'}));
 requestAnimationFrame(()=>document.body.classList.add('ready'));
 </script>
 </body>
